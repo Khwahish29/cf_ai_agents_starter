@@ -1,0 +1,21 @@
+name = "cf-ai-agent"
+main = "src/index.ts"
+compatibility_date = "2024-11-27"
+
+# Durable Objects binding for the Agent
+[[durable_objects.bindings]]
+name = "ChatAgent"
+class_name = "ChatAgent"
+
+# Migration to create the Durable Object
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatAgent"]
+
+# Workers AI binding for LLM
+[ai]
+binding = "AI"
+
+# Pages configuration for static assets
+pages_build_output_dir = "public"
+
